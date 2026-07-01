@@ -1,6 +1,8 @@
 import java.util.Arrays;
+import java.util.Objects;
 
 public class Order {
+
     private String customer;
     private Product[] basket;
 
@@ -30,15 +32,20 @@ public class Order {
         boolean res = true;
 
         for (Product element : this.basket) {
-            if (element.equals(order1.basket[i])) {
+            if (element == null) {
+                System.out.println("Сравниваемый продукт отсутствует в корзине");
+                res = false;
+                break;
+            }
+            if (element != null && element.equals(order1.basket[i])) {
                 i++;
             } else {
                 res = false;
                 break;
             }
         }
-
-        return res;
+        boolean casEquals = Objects.equals(customer, order1.customer);
+        return casEquals == true && res == true;
 
     }
 }
